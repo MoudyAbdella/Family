@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لأغلى ولاد خالة في الدنيا كلها — 2027</title>
+
+  <!-- Google Fonts: Amiri & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fdf6ec;
+      --bg-warm: #f5e6d0;
+      --burgundy: #7a2039;
+      --burgundy-dark: #4f1122;
+      --gold: #c99738;
+      --gold-light: #edd08c;
+      --text-main: #3a2327;
+      --text-muted: #6e4e54;
+      --card-bg: #fffaf3;
+      --shadow: 0 20px 50px rgba(79, 17, 34, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(201, 151, 56, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(122, 32, 57, 0.08) 0%, transparent 45%),
+        linear-gradient(160deg, #fffaf2 0%, var(--bg-cream) 48%, var(--bg-warm) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.9;
+    }
+
+    /* 1. Floating Ambient Hearts & Stars Background */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -36px;
+      opacity: 0;
+      user-select: none;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(260deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 2. Interactive Sealed Envelope Intro Screen */
+    #intro {
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #intro.fade-out {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.96);
+      pointer-events: none;
+    }
+
+    #intro.hidden {
+      display: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 20px;
+      border-radius: 999px;
+      background: rgba(201, 151, 56, 0.16);
+      border: 1px solid rgba(201, 151, 56, 0.48);
+      color: var(--burgundy-dark);
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(201, 151, 56, 0.12);
+    }
+
+    .intro-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.15rem, 5.2vw, 3.25rem);
+      color: var(--burgundy-dark);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .intro-subtitle {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.2vw, 1.12rem);
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+
+    .envelope-wrap {
+      cursor: pointer;
+      perspective: 1000px;
+      margin-bottom: 30px;
+      animation: floatGentle 4.8s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .envelope {
+      position: relative;
+      width: min(320px, 86vw);
+      height: 205px;
+      background: linear-gradient(145deg, var(--burgundy), var(--burgundy-dark));
+      border-radius: 18px;
+      box-shadow:
+        0 24px 55px rgba(79, 17, 34, 0.28),
+        0 0 0 2px rgba(237, 208, 140, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-wrap:hover .envelope {
+      transform: scale(1.03);
+      box-shadow:
+        0 28px 65px rgba(79, 17, 34, 0.34),
+        0 0 28px rgba(201, 151, 56, 0.32);
+    }
+
+    /* Envelope flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(237, 208, 140, 0.4);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+    }
+
+    .envelope.is-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Glowing Golden Wax Seal Heart */
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff1c9, var(--gold-light) 35%, var(--gold) 85%);
+      color: var(--burgundy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px solid #fff7df;
+      box-shadow:
+        0 0 24px rgba(201, 151, 56, 0.7),
+        0 8px 22px rgba(0, 0, 0, 0.28),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      animation: sealPulse 2.2s ease-in-out infinite;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope.is-open .wax-seal {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(201, 151, 56, 0.65), 0 8px 22px rgba(0, 0, 0, 0.28); }
+      50% { transform: scale(1.08); box-shadow: 0 0 34px rgba(237, 208, 140, 0.9), 0 10px 26px rgba(0, 0, 0, 0.3); }
+    }
+
+    .open-btn {
+      padding: 14px 38px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #fffaf3;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(122, 32, 57, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(122, 32, 57, 0.4);
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 3. Main Heartfelt Letter Section */
+    #letter-section {
+      display: none;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #letter-section.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: clamp(28px, 5vw, 56px);
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(201, 151, 56, 0.45);
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px dashed rgba(201, 151, 56, 0.38);
+      pointer-events: none;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(201, 151, 56, 0.3);
+    }
+
+    .letter-header .year-tag {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .letter-header h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+      color: var(--burgundy-dark);
+      line-height: 1.35;
+    }
+
+    .letter-body p {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.22rem, 2.4vw, 1.4rem);
+      color: var(--text-main);
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .highlight {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .signature {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(201, 151, 56, 0.25);
+      text-align: left;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.5rem);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    /* 4. Interactive 6-Card Flip Grid */
+    .cards-section {
+      width: 100%;
+      margin-bottom: 42px;
+    }
+
+    .cards-title {
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.35rem);
+      color: var(--burgundy-dark);
+      margin-bottom: 6px;
+    }
+
+    .cards-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 175px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(79, 17, 34, 0.12);
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, var(--burgundy), var(--burgundy-dark));
+      color: #fffaf3;
+      border: 1.5px solid rgba(237, 208, 140, 0.48);
+    }
+
+    .flip-front .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .flip-front h3 {
+      font-size: 1.16rem;
+      font-weight: 700;
+    }
+
+    .flip-front span.hint {
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    .flip-back {
+      background: #fffdf9;
+      color: var(--text-main);
+      transform: rotateY(180deg);
+      border: 2px solid var(--gold);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    /* 5. Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .action-btn.primary {
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #b07d24);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(176, 125, 36, 0.32);
+    }
+
+    .action-btn.secondary {
+      background: #fffaf3;
+      border: 2px solid var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 6. Floating Bottom-Right Music Toggle Button */
+    #musicBtn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border: 1.5px solid rgba(237, 208, 140, 0.55);
+      border-radius: 999px;
+      background: var(--burgundy-dark);
+      color: #fffaf3;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(79, 17, 34, 0.34);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #musicBtn:hover {
+      transform: translateY(-2px);
+      background: var(--burgundy);
+    }
+
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .eq span {
+      width: 3px;
+      height: 4px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    #musicBtn.is-playing .eq span:nth-child(1) {
+      animation: eqBounce 0.8s ease-in-out infinite 0s;
+    }
+    #musicBtn.is-playing .eq span:nth-child(2) {
+      animation: eqBounce 0.6s ease-in-out infinite 0.2s;
+    }
+    #musicBtn.is-playing .eq span:nth-child(3) {
+      animation: eqBounce 0.75s ease-in-out infinite 0.35s;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Ambient Particles Layer -->
+  <div id="particles" aria-hidden="true"></div>
+
+  <!-- Background Audio (Place song.mp3 next to this HTML file) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Bottom-Right Music Toggle Button -->
+  <button id="musicBtn" type="button" onclick="toggleMusic()" aria-label="تشغيل أو إيقاف الأغنية">
+    <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="musicText">شغّل الأغنية</span>
+  </button>
+
+  <main class="container">
+    <!-- Intro Sealed Envelope Screen -->
+    <section id="intro">
+      <div class="badge">✨ سنة جديدة سعيدة علينا — 2027 ✨</div>
+      <h1 class="intro-title">لأغلى ولاد خالة في الدنيا كلها</h1>
+      <p class="intro-subtitle">دي رسالة طالعة من القلب لكل واحد فيكم.. دوسوا على الظرف عشان تفتحوها</p>
+
+      <div class="envelope-wrap" onclick="openLetter()" role="button" tabindex="0" aria-label="افتح الرسالة">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">❤</div>
+        </div>
+      </div>
+
+      <button class="open-btn" type="button" onclick="openLetter()">افتح الرسالة</button>
+    </section>
+
+    <!-- Main Heartfelt Letter & Flip Cards Section -->
+    <section id="letter-section">
+      <article class="letter-card">
+        <div class="letter-header">
+          <div class="year-tag">✦ 2027 • عيلة ولمّة وسند ✦</div>
+          <h2>إلى ولاد خالتي.. إخواتي وحبايب قلبي</h2>
+        </div>
+
+        <div class="letter-body">
+          <p>
+            كل سنة وإحنا متجمعين، وكل سنة وإنتو بخير وصحة وسلامة. وأنا بكتب لكم الكلام ده مع بداية سنة جديدة، قعدت أفتكر كل الضحك والهزار والمواقف اللي عدت علينا، واكتشفت إني محظوظ بجد إن <span class="highlight">ولاد خالتي</span> هما إنتو بالذات.
+          </p>
+          <p>
+            القرابة لوحدها عمرها ما بتكفي، بس اللي بينا أكبر بكتير من مجرد قرابة دم. اللي بينا عِشرة، وذكريات، ولمّة بتنسينا أي هم أو تعب في ثواني. مهما كبرنا أو الدنيا شغلت كل واحد فينا، بتفضل قعدتنا سوا هي أكتر حاجة بترجعلنا روحنا وتخلينا نضحك من قلبنا بجد.
+          </p>
+          <p>
+            نفسي نكمل السنة الجديدة <span class="highlight">2027</span> بنفس الروح دي، ونفضل دايمًا سند وضهر لبعض في الحلوة قبل المرة. نفسي بيوتنا دايمًا تفضل مفتوحة لبعض، وصوت ضحكنا في كل تجمع يملى الدنيا فرح وستر، ومنسمحش لأي زعل صغير أو مشاغل تفرق بينا أبدًا.
+          </p>
+          <p>
+            بدعيلكم من قلبي إن السنة الجديدة تجيلكم بكل اللي بتتمنوه، وتكون سنة خير ونجاح وراحة بال عليكو وعلى أهاليكو، وتفضلوا دايمًا فرحانين ومنورين حياتي.
+          </p>
+        </div>
+
+        <div class="signature">
+          ربنا يخليكو ليا وما يحرمنيش من لمتكم أبدًا،<br />
+          أخوكم اللي بيحبكم من قلبه ❤
+        </div>
+      </article>
+
+      <section class="cards-section">
+        <h3 class="cards-title">6 حاجات بتخليني فخور بيكم</h3>
+        <p class="cards-sub">دوسوا على كل بطاقة عشان تشوفوا المكتوب جواها</p>
+
+        <div class="cards-grid">
+          <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="icon">🏠</div>
+                <h3>اللمّة الدافية</h3>
+                <span class="hint">دوس هنا ✨</span>
+              </div>
+              <div class="flip-back">أي قعدة بتجمعنا بتتحول في لحظة لضحك وذكريات مش بتتنسي أبدًا.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="icon">🤝</div>
+                <h3>السند الحقيقي</h3>
+                <span class="hint">دوس هنا ✨</span>
+              </div>
+              <div class="flip-back">عمركم ما اتأخرتم في موقف، ودايمًا في ضهر بعض وقت الجد قبل الهزار.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="icon">😂</div>
+                <h3>الضحكة اللي من القلب</h3>
+                <span class="hint">دوس هنا ✨</span>
+              </div>
+              <div class="flip-back">أحلى هزار وأخف دم في الدنيا بيبقى معاكم، ومن غير أي تصنّع.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="icon">🤲</div>
+                <h3>الخير والستر</h3>
+                <span class="hint">دوس هنا ✨</span>
+              </div>
+              <div class="flip-back">ربنا يديم الود والمحبة بينا ويبعد عنكم أي شر ويرزقكم كل خير.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="icon">📸</div>
+                <h3>الذكريات الحلوة</h3>
+                <span class="hint">دوس هنا ✨</span>
+              </div>
+              <div class="flip-back">من وإحنا صغيرين لحد النهاردة، كل مرحلة في حياتي فيها صورة وموقف معاكم.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="icon">❤️</div>
+                <h3>الأخوّة</h3>
+                <span class="hint">دوس هنا ✨</span>
+              </div>
+              <div class="flip-back">بالنسبة لي إنتو مش بس ولاد خالتي، إنتو إخواتي وصحابي اللي بعتز بيهم.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="action-btn primary" type="button" onclick="burstParticles(28)">امطرنا قلوب ونجوم ✨</button>
+        <button class="action-btn secondary" type="button" onclick="replayLetter()">إعادة فتح الرسالة</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicText = document.getElementById('musicText');
+    const intro = document.getElementById('intro');
+    const envelope = document.getElementById('envelope');
+    const letterSection = document.getElementById('letter-section');
+    const particlesLayer = document.getElementById('particles');
+    const symbols = ['✨', '❤️', '💛', '⭐', '🌸'];
+    let fadeTimer = null;
+    let isOpening = false;
+
+    // Spawn ambient floating hearts & stars
+    function spawnParticle(isBurst = false) {
+      const el = document.createElement('span');
+      el.className = 'particle';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (isBurst ? 18 + Math.random() * 18 : 13 + Math.random() * 13) + 'px';
+      const duration = isBurst ? 2.8 + Math.random() * 2.2 : 5.5 + Math.random() * 4;
+      el.style.animationDuration = duration + 's';
+      particlesLayer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    function burstParticles(count = 24) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => spawnParticle(true), i * 50);
+      }
+    }
+
+    // Continuous gentle background particles
+    setInterval(() => spawnParticle(false), 950);
+
+    // Music UI state
+    function updateMusicUI(isPlaying) {
+      musicBtn.classList.toggle('is-playing', isPlaying);
+      musicText.textContent = isPlaying ? 'شغالة الآن' : 'شغّل الأغنية';
+    }
+
+    // Smooth 2-second fade-in to volume 0.5
+    function startMusicFadeIn() {
+      if (!bgMusic) return;
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+
+      bgMusic.volume = 0;
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            updateMusicUI(true);
+            const targetVolume = 0.5;
+            const steps = 20;
+            const stepTime = 100; // 2 seconds total
+            let currentStep = 0;
+
+            fadeTimer = setInterval(() => {
+              currentStep += 1;
+              bgMusic.volume = Math.min(targetVolume, (targetVolume / steps) * currentStep);
+              if (currentStep >= steps) {
+                clearInterval(fadeTimer);
+                fadeTimer = null;
+              }
+            }, stepTime);
+          })
+          .catch(() => updateMusicUI(false));
+      }
+    }
+
+    function toggleMusic() {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        startMusicFadeIn();
+      } else {
+        if (fadeTimer) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+        }
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    }
+
+    // Open envelope & reveal letter smoothly
+    function openLetter() {
+      if (isOpening) return;
+      isOpening = true;
+
+      envelope.classList.add('is-open');
+      burstParticles(28);
+      startMusicFadeIn();
+
+      setTimeout(() => {
+        intro.classList.add('fade-out');
+        setTimeout(() => {
+          intro.classList.add('hidden');
+          letterSection.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          isOpening = false;
+        }, 450);
+      }, 450);
+    }
+
+    // Reset back to sealed envelope
+    function replayLetter() {
+      letterSection.classList.remove('visible');
+      setTimeout(() => {
+        envelope.classList.remove('is-open');
+        intro.classList.remove('hidden', 'fade-out');
+        document.querySelectorAll('.flip-card.flipped').forEach((card) => {
+          card.classList.remove('flipped');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 250);
+    }
+
+    // Keyboard accessibility for flip cards and envelope
+    document.querySelectorAll('.flip-card').forEach((card) => {
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('flipped');
+        }
+      });
+    });
+
+    document.querySelector('.envelope-wrap').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLetter();
+      }
+    });
+  </script>
+</body>
+</html>
